@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOESIS — Official Platform Documentation &amp; Whitepaper</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Pure Deep Obsidian Background (Clean, Zero Noise/Grid) */
+    body {
+      background-color: #050506;
+      color: #F4F4F6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Osmo 3D Stacking Cards Perspective Architecture */
+    .stack-stage {
+      perspective: 1400px;
+      transform-style: preserve-3d;
+    }
+
+    .sticky-card-slot {
+      position: sticky;
+      top: 5.25rem;
+      margin-bottom: 4.5rem;
+      transform-origin: top center;
+      will-change: transform, filter, opacity;
+      transition: filter 0.12s linear;
+    }
+
+    .sticky-card-surface {
+      border-radius: 1.75rem;
+      box-shadow:
+        0 -16px 40px -12px rgba(0, 0, 0, 0.72),
+        0 30px 60px -15px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Curated Osmo-Inspired Editorial Card Palettes */
+    .card-theme-sand {
+      background-color: #E7D6AC;
+      color: #181510;
+    }
+    .card-theme-sand .card-inner-panel {
+      background-color: #D7C394;
+      border: 1px solid rgba(24, 21, 16, 0.12);
+    }
+
+    .card-theme-slate {
+      background-color: #9FA8B8;
+      color: #0F131A;
+    }
+    .card-theme-slate .card-inner-panel {
+      background-color: #8D97A8;
+      border: 1px solid rgba(15, 19, 26, 0.12);
+    }
+
+    .card-theme-sage {
+      background-color: #B8C4B4;
+      color: #111712;
+    }
+    .card-theme-sage .card-inner-panel {
+      background-color: #A6B4A1;
+      border: 1px solid rgba(17, 23, 18, 0.12);
+    }
+
+    .card-theme-clay {
+      background-color: #DFB5A4;
+      color: #1C110D;
+    }
+    .card-theme-clay .card-inner-panel {
+      background-color: #CFA290;
+      border: 1px solid rgba(28, 17, 13, 0.12);
+    }
+
+    .card-theme-ivory {
+      background-color: #ECEAE2;
+      color: #141413;
+    }
+    .card-theme-ivory .card-inner-panel {
+      background-color: #DFDDD3;
+      border: 1px solid rgba(20, 20, 19, 0.12);
+    }
+
+    .card-theme-lavender {
+      background-color: #C2BED8;
+      color: #13111E;
+    }
+    .card-theme-lavender .card-inner-panel {
+      background-color: #B1ACC9;
+      border: 1px solid rgba(19, 17, 30, 0.12);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050506;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+
+    @media print {
+      body { background: #FFFFFF !important; color: #111827 !important; }
+      .no-print { display: none !important; }
+      .sticky-card-slot { position: static !important; transform: none !important; filter: none !important; margin-bottom: 1.5rem !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-300 selection:text-black">
+
+  <!-- Minimalist Floating Top Header -->
+  <header class="sticky top-0 z-50 bg-[#050506]/85 backdrop-blur-md border-b border-white/[0.08] no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#hero-top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-[#E7D6AC] text-[#181510] flex items-center justify-center font-serif text-xl font-bold shadow-md group-hover:scale-105 transition-transform">
+          N
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-lg font-semibold tracking-tight text-white">NOESIS</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/10 text-zinc-300">Docs &amp; Whitepaper</span>
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 block">India’s First Mind &amp; Metaphysics Platform</span>
+        </div>
+      </a>
+
+      <!-- Quick Chapter Jump Pills -->
+      <nav class="hidden lg:flex items-center gap-1.5 text-xs font-medium text-zinc-400">
+        <a href="#card-01" class="px-2.5 py-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">01. Identity</a>
+        <a href="#card-02" class="px-2.5 py-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">02. Problem</a>
+        <a href="#card-03" class="px-2.5 py-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">03. Founder</a>
+        <a href="#card-04" class="px-2.5 py-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">04. Engines</a>
+        <a href="#card-05" class="px-2.5 py-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">05. 7-Day Defense</a>
+        <a href="#card-06" class="px-2.5 py-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">06. Roadmap</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button id="btn-doc-tour" onclick="toggleDocumentaryMode()" class="px-3.5 py-2 rounded-xl bg-[#E7D6AC] hover:bg-[#f0e2be] text-[#181510] text-xs font-bold flex items-center gap-1.5 transition-all shadow-md">
+          <span id="doc-tour-label">&#9654; Auto-Play Tour</span>
+        </button>
+        <button onclick="copySummaryBrief()" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/10 text-xs font-medium text-zinc-200 transition-colors">
+          Copy Brief
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Documentary Narration Bar (Active during Auto-Play Tour) -->
+  <div id="documentary-hud" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden w-[94%] max-w-2xl bg-[#111114]/95 backdrop-blur-xl border border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl no-print">
+    <div class="flex items-center justify-between gap-2 mb-2">
+      <span class="px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 font-mono text-[10px] uppercase tracking-wider flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+        <span>GUIDED WALKTHROUGH &bull; <span id="doc-scene-counter">CARD 01 / 06</span></span>
+      </span>
+      <div class="flex items-center gap-2">
+        <button onclick="nextDocumentaryScene()" class="px-2.5 py-1 rounded-lg bg-white text-black text-[11px] font-bold hover:bg-zinc-200">
+          Next Card &rarr;
+        </button>
+        <button onclick="stopDocumentaryMode()" class="px-2.5 py-1 rounded-lg bg-white/10 text-zinc-300 text-[11px] font-semibold hover:bg-red-500/80 hover:text-white">
+          Close
+        </button>
+      </div>
+    </div>
+    <p id="doc-narration-caption" class="font-serif italic text-base sm:text-lg text-white leading-relaxed">
+      "Scroll down to watch every chapter of NOESIS stack into place..."
+    </p>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- CLEAN PURE BLACK HERO INTRO (Matching Osmo Dark Minimalist Opening)     -->
+  <!-- ======================================================================= -->
+  <section id="hero-top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 text-center">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs font-mono text-zinc-300 mb-6">
+      <span class="w-2 h-2 rounded-full bg-[#E7D6AC]"></span>
+      <span>INDIA’S FIRST PHILOSOPHY &amp; BEHAVIORAL PSYCHOLOGY PLATFORM</span>
+    </div>
+
+    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium text-white tracking-tight leading-[1.05] max-w-4xl mx-auto">
+      The Architecture of Clear Thinking.
+    </h1>
+
+    <p class="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto mt-6 leading-relaxed font-light">
+      Scroll down to explore the official <strong class="text-white font-medium">NOESIS</strong> whitepaper—stacked card by card. Built in India so anyone who knows philosophy or psychology can post what they think and help others master their own mind.
+    </p>
+
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+      <a href="#card-01" class="px-6 py-3 rounded-xl bg-[#E7D6AC] hover:bg-[#f1e4c2] text-[#181510] text-sm font-bold transition-all shadow-lg">
+        Scroll Down to Explore Cards &darr;
+      </a>
+      <button onclick="toggleDocumentaryMode()" class="px-6 py-3 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 text-white text-sm font-medium transition-colors">
+        &#9654; Auto-Stack Tour
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 3D STICKY STACKING CARDS DECK (Osmo 3D CSS + JS Depth Engine)           -->
+  <!-- ======================================================================= -->
+  <main class="max-w-5xl mx-auto w-full px-4 sm:px-6 pb-32 stack-stage" id="stack-container">
+
+    <!-- ===================================================================== -->
+    <!-- STICKY CARD 01: WHAT IS NOESIS? (Slate Blue Editorial Card)           -->
+    <!-- ===================================================================== -->
+    <article id="card-01" class="sticky-card-slot" style="z-index: 10;">
+      <div class="sticky-card-surface card-theme-slate p-6 sm:p-10 lg:p-12">
+        <!-- Osmo-Style Split Top Header -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-8">
+          <div class="md:col-span-6">
+            <span class="font-mono text-xs uppercase tracking-widest opacity-70 block mb-2">Card 01 &bull; Identity &amp; Origin</span>
+            <h2 class="font-sans text-3xl sm:text-5xl font-bold tracking-tight leading-[1.05]">
+              What is NOESIS?
+            </h2>
+          </div>
+          <div class="md:col-span-6 md:pt-2">
+            <p class="text-sm sm:text-base leading-relaxed opacity-90">
+              Named after the classical Greek term <strong>Nóēsis</strong> (<em>νόησις</em>)—meaning pure rational intuition and direct intellectual insight—NOESIS is India’s first dedicated platform uniting timeless <strong>Philosophy</strong> and modern <strong>Behavioral Psychology</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Inner Rounded Visual & Diagram Panel (Matching Osmo Card Inner Box) -->
+        <div class="card-inner-panel rounded-2xl p-5 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Custom Architectural Visual Illustration -->
+            <div class="lg:col-span-7">
+              <svg viewBox="0 0 460 240" class="w-full h-auto rounded-xl bg-[#0F131A] p-3 shadow-inner">
+                <!-- Background Subtle Orbit -->
+                <circle cx="230" cy="120" r="95" fill="none" stroke="rgba(231,214,172,0.22)" stroke-width="1.2" stroke-dasharray="5 5"/>
+                <circle cx="230" cy="120" r="62" fill="rgba(159,168,184,0.1)" stroke="#9FA8B8" stroke-width="1.5"/>
+                <circle cx="230" cy="120" r="30" fill="#E7D6AC"/>
+                <text x="230" y="124" text-anchor="middle" fill="#0F131A" font-family="Newsreader, serif" font-size="13" font-weight="700">NÓĒSIS</text>
+
+                <!-- Left Pillar Node -->
+                <rect x="20" y="42" width="122" height="54" rx="10" fill="#1C222D" stroke="#9FA8B8" stroke-width="1.2"/>
+                <text x="81" y="65" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">PHILOSOPHY</text>
+                <text x="81" y="81" text-anchor="middle" fill="#9FA8B8" font-family="JetBrains Mono, monospace" font-size="8.5">THE COMPASS</text>
+                <line x1="142" y1="69" x2="178" y2="95" stroke="#E7D6AC" stroke-width="1.5"/>
+
+                <!-- Right Pillar Node -->
+                <rect x="318" y="42" width="122" height="54" rx="10" fill="#1C222D" stroke="#E7D6AC" stroke-width="1.2"/>
+                <text x="379" y="65" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">PSYCHOLOGY</text>
+                <text x="379" y="81" text-anchor="middle" fill="#E7D6AC" font-family="JetBrains Mono, monospace" font-size="8.5">THE RADAR</text>
+                <line x1="318" y1="69" x2="282" y2="95" stroke="#E7D6AC" stroke-width="1.5"/>
+
+                <!-- Bottom Synthesis Bar -->
+                <rect x="115" y="184" width="230" height="36" rx="8" fill="#1C222D" stroke="rgba(255,255,255,0.15)"/>
+                <text x="230" y="206" text-anchor="middle" fill="#E7D6AC" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">CLEAR REASON + COGNITIVE DEFENSE</text>
+              </svg>
+            </div>
+
+            <!-- Key Definitions -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="p-4 rounded-xl bg-white/35">
+                <div class="font-mono text-[10px] uppercase tracking-wider opacity-75">Pillar I</div>
+                <h3 class="font-serif text-xl font-semibold mt-0.5">Philosophy = The Compass</h3>
+                <p class="text-xs sm:text-sm opacity-85 mt-1 leading-relaxed">
+                  Teaches you how to reason from first principles, define your values, and stay unshakable under chaos.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/35">
+                <div class="font-mono text-[10px] uppercase tracking-wider opacity-75">Pillar II</div>
+                <h3 class="font-serif text-xl font-semibold mt-0.5">Psychology = The Radar</h3>
+                <p class="text-xs sm:text-sm opacity-85 mt-1 leading-relaxed">
+                  Exposes subconscious biases, dopamine traps, and manipulation tactics before they hijack your choices.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY CARD 02: THE PROBLEM WE SOLVE (Warm Sand-Gold Card - Like Ref) -->
+    <!-- ===================================================================== -->
+    <article id="card-02" class="sticky-card-slot" style="z-index: 20;">
+      <div class="sticky-card-surface card-theme-sand p-6 sm:p-10 lg:p-12">
+        <!-- Osmo-Style Split Top Header -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-8">
+          <div class="md:col-span-6">
+            <span class="font-mono text-xs uppercase tracking-widest opacity-70 block mb-2">Card 02 &bull; The Modern Mind Crisis</span>
+            <h2 class="font-sans text-3xl sm:text-5xl font-bold tracking-tight leading-[1.05]">
+              Why NOESIS Exists.
+            </h2>
+          </div>
+          <div class="md:col-span-6 md:pt-2">
+            <p class="text-sm sm:text-base leading-relaxed opacity-90">
+              Schools teach us how to pass exams, yet leave us defenseless inside our own minds. Social media reduces profound philosophy to 5-word quotes while algorithms and manipulators exploit human psychology daily.
+            </p>
+          </div>
+        </div>
+
+        <!-- Inner Rounded Visual & Breakdown Panel -->
+        <div class="card-inner-panel rounded-2xl p-5 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Custom Visual Diagram: Noise vs Clarity -->
+            <div class="lg:col-span-6">
+              <svg viewBox="0 0 420 220" class="w-full h-auto rounded-xl bg-[#181510] p-3">
+                <text x="105" y="28" text-anchor="middle" fill="#FDA4AF" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">UNTRAINED MIND</text>
+                <rect x="24" y="42" width="162" height="36" rx="8" fill="#2A231B" stroke="#FB7185" stroke-width="1"/>
+                <text x="105" y="64" text-anchor="middle" fill="#FFE4E6" font-family="Inter, sans-serif" font-size="10">Shallow Quote Culture</text>
+
+                <rect x="24" y="88" width="162" height="36" rx="8" fill="#2A231B" stroke="#FB7185" stroke-width="1"/>
+                <text x="105" y="110" text-anchor="middle" fill="#FFE4E6" font-family="Inter, sans-serif" font-size="10">Covert Gaslighting &amp; Guilt</text>
+
+                <rect x="24" y="134" width="162" height="36" rx="8" fill="#2A231B" stroke="#FB7185" stroke-width="1"/>
+                <text x="105" y="156" text-anchor="middle" fill="#FFE4E6" font-family="Inter, sans-serif" font-size="10">Locked Expert Wisdom</text>
+
+                <!-- Arrow Bridge -->
+                <path d="M 196 106 L 224 106" stroke="#E7D6AC" stroke-width="2.5" stroke-linecap="round"/>
+                <polygon points="224,101 233,106 224,111" fill="#E7D6AC"/>
+
+                <!-- Right Side: NOESIS Solution -->
+                <text x="318" y="28" text-anchor="middle" fill="#E7D6AC" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">NOESIS CLARITY</text>
+                <rect x="238" y="42" width="160" height="128" rx="12" fill="#252017" stroke="#E7D6AC" stroke-width="1.5"/>
+                <text x="318" y="82" text-anchor="middle" fill="#FFFFFF" font-family="Newsreader, serif" font-size="15" font-weight="600">Mental Sovereignty</text>
+                <text x="318" y="106" text-anchor="middle" fill="#D7C394" font-family="Inter, sans-serif" font-size="9.5">&bull; First-Principles Logic</text>
+                <text x="318" y="124" text-anchor="middle" fill="#D7C394" font-family="Inter, sans-serif" font-size="9.5">&bull; 7-Day Defense Shield</text>
+                <text x="318" y="142" text-anchor="middle" fill="#D7C394" font-family="Inter, sans-serif" font-size="9.5">&bull; Open Crowd Knowledge</text>
+              </svg>
+            </div>
+
+            <!-- 3 Gaps Solved -->
+            <div class="lg:col-span-6 grid grid-cols-1 gap-3">
+              <div class="p-4 rounded-xl bg-white/40 flex items-start gap-3">
+                <span class="font-mono text-xs font-bold px-2 py-1 rounded bg-[#181510] text-[#E7D6AC]">01</span>
+                <div>
+                  <h4 class="font-bold text-sm">Beyond Shallow Quotes</h4>
+                  <p class="text-xs opacity-85 mt-0.5">We break down the actual mental mechanics behind Stoicism, Rationalism, and Existentialism.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/40 flex items-start gap-3">
+                <span class="font-mono text-xs font-bold px-2 py-1 rounded bg-[#181510] text-[#E7D6AC]">02</span>
+                <div>
+                  <h4 class="font-bold text-sm">Immunity to Manipulation</h4>
+                  <p class="text-xs opacity-85 mt-0.5">A structured 7-day field guide to spot intermittent reward, false urgency, and emotional traps.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/40 flex items-start gap-3">
+                <span class="font-mono text-xs font-bold px-2 py-1 rounded bg-[#181510] text-[#E7D6AC]">03</span>
+                <div>
+                  <h4 class="font-bold text-sm">India’s Open Intellectual Stage</h4>
+                  <p class="text-xs opacity-85 mt-0.5">A dedicated home where thinkers across India can publish essays, images, and videos freely.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY CARD 03: FOUNDER'S HONEST MANIFESTO (Warm Clay / Terracotta)   -->
+    <!-- ===================================================================== -->
+    <article id="card-03" class="sticky-card-slot" style="z-index: 30;">
+      <div class="sticky-card-surface card-theme-clay p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-8">
+          <div class="md:col-span-6">
+            <span class="font-mono text-xs uppercase tracking-widest opacity-70 block mb-2">Card 03 &bull; Founder’s Vision</span>
+            <h2 class="font-sans text-3xl sm:text-5xl font-bold tracking-tight leading-[1.05]">
+              Built by a Learner, Powered by You.
+            </h2>
+          </div>
+          <div class="md:col-span-6 md:pt-2">
+            <p class="text-sm sm:text-base leading-relaxed opacity-90">
+              NOESIS wasn’t created by an ivory-tower professor claiming to know everything. It was built in India by a curious learner who wanted a place where <strong>those who truly know can share what they think</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-inner-panel rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Visual Illustration: Knowledge Sharing Network -->
+            <div class="lg:col-span-5">
+              <svg viewBox="0 0 360 220" class="w-full h-auto rounded-xl bg-[#1C110D] p-3">
+                <!-- Center Hub: NOESIS Agora -->
+                <circle cx="180" cy="110" r="42" fill="#DFB5A4"/>
+                <text x="180" y="107" text-anchor="middle" fill="#1C110D" font-family="Newsreader, serif" font-size="14" font-weight="700">NOESIS</text>
+                <text x="180" y="121" text-anchor="middle" fill="#1C110D" font-family="JetBrains Mono, monospace" font-size="8">OPEN AGORA</text>
+
+                <!-- Surrounding Thinker Nodes -->
+                <circle cx="62" cy="52" r="24" fill="#2E1D17" stroke="#DFB5A4" stroke-width="1.5"/>
+                <text x="62" y="55" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="600">Thinkers</text>
+                <line x1="84" y1="64" x2="142" y2="92" stroke="#DFB5A4" stroke-width="1.3" stroke-dasharray="3 3"/>
+
+                <circle cx="298" cy="52" r="24" fill="#2E1D17" stroke="#DFB5A4" stroke-width="1.5"/>
+                <text x="298" y="55" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="600">Scholars</text>
+                <line x1="276" y1="64" x2="218" y2="92" stroke="#DFB5A4" stroke-width="1.3" stroke-dasharray="3 3"/>
+
+                <circle cx="62" cy="168" r="24" fill="#2E1D17" stroke="#E7D6AC" stroke-width="1.5"/>
+                <text x="62" y="171" text-anchor="middle" fill="#E7D6AC" font-size="9" font-weight="600">Learners</text>
+                <line x1="84" y1="156" x2="142" y2="128" stroke="#E7D6AC" stroke-width="1.3"/>
+
+                <circle cx="298" cy="168" r="24" fill="#2E1D17" stroke="#E7D6AC" stroke-width="1.5"/>
+                <text x="298" y="171" text-anchor="middle" fill="#E7D6AC" font-size="9" font-weight="600">Founder</text>
+                <line x1="276" y1="156" x2="218" y2="128" stroke="#E7D6AC" stroke-width="1.3"/>
+              </svg>
+            </div>
+
+            <!-- Honest Founder Quote -->
+            <div class="lg:col-span-7 space-y-4">
+              <blockquote class="font-serif italic text-xl sm:text-2xl leading-relaxed border-l-4 border-[#1C110D] pl-4">
+                “To be completely honest, I don’t know everything about philosophy or psychology—I have only scratched the surface. That is why I built NOESIS: so anyone who truly knows these subjects can post what they think and help all of us learn.”
+              </blockquote>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <span class="px-3 py-1 rounded-full bg-[#1C110D] text-[#DFB5A4] font-mono text-xs font-semibold">&#9733; Founder of NOESIS (India)</span>
+                <span class="text-xs font-medium opacity-80">Every post starts organically at 0 likes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY CARD 04: THE 4 CORE ENGINES (Sage Stone Editorial Card)        -->
+    <!-- ===================================================================== -->
+    <article id="card-04" class="sticky-card-slot" style="z-index: 40;">
+      <div class="sticky-card-surface card-theme-sage p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-8">
+          <div class="md:col-span-6">
+            <span class="font-mono text-xs uppercase tracking-widest opacity-70 block mb-2">Card 04 &bull; Platform Architecture</span>
+            <h2 class="font-sans text-3xl sm:text-5xl font-bold tracking-tight leading-[1.05]">
+              4 Core Engines Inside NOESIS.
+            </h2>
+          </div>
+          <div class="md:col-span-6 md:pt-2">
+            <p class="text-sm sm:text-base leading-relaxed opacity-90">
+              Every module is engineered to take a curious mind from passive reading to active philosophical debate, public publishing, and real-world psychological defense.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-inner-panel rounded-2xl p-5 sm:p-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Engine 1 -->
+            <div class="p-5 rounded-xl bg-white/45 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-[#111712] text-[#B8C4B4] font-mono text-[10px] font-bold">ENGINE 01</span>
+                <span class="text-[11px] font-mono opacity-75">Public Agora</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold">NOESIS Mind Stream</h3>
+              <p class="text-xs sm:text-sm opacity-85 leading-relaxed">
+                Publish thoughts, essays, images, and videos. Every post starts at 0 likes with comments, reposts, and permanent browser persistence.
+              </p>
+            </div>
+
+            <!-- Engine 2 -->
+            <div class="p-5 rounded-xl bg-white/45 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-[#111712] text-[#B8C4B4] font-mono text-[10px] font-bold">ENGINE 02</span>
+                <span class="text-[11px] font-mono opacity-75">6 Frameworks</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold">Schools of Philosophy</h3>
+              <p class="text-xs sm:text-sm opacity-85 leading-relaxed">
+                Interactive mental models for Stoicism, Rationalism, Existentialism, Empiricism, Absurdism, and Socratic Epistemology.
+              </p>
+            </div>
+
+            <!-- Engine 3 -->
+            <div class="p-5 rounded-xl bg-white/45 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-[#111712] text-[#B8C4B4] font-mono text-[10px] font-bold">ENGINE 03</span>
+                <span class="text-[11px] font-mono opacity-75">Live Stance Polls</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold">The Deep Abyss</h3>
+              <p class="text-xs sm:text-sm opacity-85 leading-relaxed">
+                Multi-perspective debates on humanity’s hardest unanswered questions: God, Free Will, Personal Identity, and Objective Morality.
+              </p>
+            </div>
+
+            <!-- Engine 4 -->
+            <div class="p-5 rounded-xl bg-white/45 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-[#111712] text-[#B8C4B4] font-mono text-[10px] font-bold">ENGINE 04</span>
+                <span class="text-[11px] font-mono opacity-75">Interactive SVG</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold">Visual Mental Models</h3>
+              <p class="text-xs sm:text-sm opacity-85 leading-relaxed">
+                Clickable diagrams of the Stoic Dichotomy of Control, Freud’s Iceberg of Consciousness, and the Cognitive Behavioral Triangle.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY CARD 05: 7-DAY DARK PSYCHOLOGY DEFENSE (Lavender Card)         -->
+    <!-- ===================================================================== -->
+    <article id="card-05" class="sticky-card-slot" style="z-index: 50;">
+      <div class="sticky-card-surface card-theme-lavender p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-8">
+          <div class="md:col-span-6">
+            <span class="font-mono text-xs uppercase tracking-widest opacity-70 block mb-2">Card 05 &bull; Cognitive Self-Defense</span>
+            <h2 class="font-sans text-3xl sm:text-5xl font-bold tracking-tight leading-[1.05]">
+              7-Day Dark Psychology Guide.
+            </h2>
+          </div>
+          <div class="md:col-span-6 md:pt-2">
+            <p class="text-sm sm:text-base leading-relaxed opacity-90">
+              Understanding manipulation isn’t about harming others—it is about building <strong>defensive immunity</strong>. Study one covert psychological mechanism per day and master its ethical counter-defense.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-inner-panel rounded-2xl p-5 sm:p-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-white/45">
+              <span class="font-mono text-[10px] font-bold uppercase opacity-70">Day 01</span>
+              <h4 class="font-bold text-sm mt-0.5">The Halo Effect</h4>
+              <p class="text-xs opacity-85 mt-1">Separate charisma from facts; audit claims anonymously.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/45">
+              <span class="font-mono text-[10px] font-bold uppercase opacity-70">Day 02</span>
+              <h4 class="font-bold text-sm mt-0.5">Gaslighting</h4>
+              <p class="text-xs opacity-85 mt-1">Anchor your memory with private timestamped written logs.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/45">
+              <span class="font-mono text-[10px] font-bold uppercase opacity-70">Day 03</span>
+              <h4 class="font-bold text-sm mt-0.5">Intermittent Reward</h4>
+              <p class="text-xs opacity-85 mt-1">Judge relationships by 90-day consistency, never highs.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/45">
+              <span class="font-mono text-[10px] font-bold uppercase opacity-70">Day 04</span>
+              <h4 class="font-bold text-sm mt-0.5">Reciprocity Traps</h4>
+              <p class="text-xs opacity-85 mt-1">Decline unsolicited favors used as guilt leverage.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/45">
+              <span class="font-mono text-[10px] font-bold uppercase opacity-70">Day 05</span>
+              <h4 class="font-bold text-sm mt-0.5">Tactical Mirroring</h4>
+              <p class="text-xs opacity-85 mt-1">Require consistent actions across time before trusting.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/45">
+              <span class="font-mono text-[10px] font-bold uppercase opacity-70">Day 06</span>
+              <h4 class="font-bold text-sm mt-0.5">False Urgency</h4>
+              <p class="text-xs opacity-85 mt-1">Enforce a mandatory 24-hour pause on high-stakes choices.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#13111E] text-white sm:col-span-2">
+              <span class="font-mono text-[10px] font-bold uppercase text-[#E7D6AC]">Day 07 &bull; Mastery</span>
+              <h4 class="font-bold text-sm mt-0.5 text-white">Stoic &amp; Grey-Rock Boundary Protocol</h4>
+              <p class="text-xs text-zinc-300 mt-1">Starve provocation of emotional fuel—calm, brief boundaries without over-explaining.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY CARD 06: STARTUP ROADMAP & ECOSYSTEM (Warm Ivory Final Card)   -->
+    <!-- ===================================================================== -->
+    <article id="card-06" class="sticky-card-slot" style="z-index: 60;">
+      <div class="sticky-card-surface card-theme-ivory p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-8">
+          <div class="md:col-span-6">
+            <span class="font-mono text-xs uppercase tracking-widest opacity-70 block mb-2">Card 06 &bull; Vision &amp; Scale</span>
+            <h2 class="font-sans text-3xl sm:text-5xl font-bold tracking-tight leading-[1.05]">
+              The Roadmap Ahead.
+            </h2>
+          </div>
+          <div class="md:col-span-6 md:pt-2">
+            <p class="text-sm sm:text-base leading-relaxed opacity-90">
+              Starting from India and expanding worldwide—NOESIS is scaling from an interactive web archive into a real-time global network for philosophical and psychological literacy.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-inner-panel rounded-2xl p-5 sm:p-8 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-5 rounded-xl bg-white/70 border border-black/10 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-800 text-white font-mono text-[10px] font-bold">PHASE 1 &bull; LIVE</span>
+              <h3 class="font-serif text-xl font-bold">Core Platform &amp; Agora</h3>
+              <p class="text-xs opacity-85 leading-relaxed">
+                6 Schools of Philosophy, The Deep Abyss polls, 7-Day Dark Psychology Field Guide, and the open NOESIS Mind Stream.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-white/70 border border-black/10 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#141413] text-[#E7D6AC] font-mono text-[10px] font-bold">PHASE 2 &bull; NEXT</span>
+              <h3 class="font-serif text-xl font-bold">Real-Time Cloud Sync</h3>
+              <p class="text-xs opacity-85 leading-relaxed">
+                Live global database synchronization across devices plus verified contributor badges for standout thinkers.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-white/70 border border-black/10 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#141413] text-[#E7D6AC] font-mono text-[10px] font-bold">PHASE 3 &bull; SCALE</span>
+              <h3 class="font-serif text-xl font-bold">Indian Epistemology &amp; App</h3>
+              <p class="text-xs opacity-85 leading-relaxed">
+                Dedicated modules on Nyaya logic, Vedanta, Buddhist psychology, narrated audio essays, and mobile apps.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-black/10">
+            <div class="text-xs font-medium opacity-80">
+              <strong>NOESIS</strong> &bull; Built in India for thinkers, learners, and truth-seekers everywhere.
+            </div>
+            <button onclick="copySummaryBrief()" class="px-5 py-2.5 rounded-xl bg-[#141413] hover:bg-black text-[#E7D6AC] text-xs font-bold transition-colors">
+              Copy Official Whitepaper Brief
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="doc-toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-[#E7D6AC] text-[#181510] text-xs font-bold shadow-2xl">
+    Copied NOESIS Official Brief to clipboard!
+  </div>
+
+  <script>
+    // =========================================================================
+    // OSMO 3D STACKING CARDS SCROLL ENGINE
+    // Dynamically scales, tilts in 3D (rotateX), and dims underlying cards
+    // as the next sticky card slides over them.
+    // =========================================================================
+    const stickySlots = Array.from(document.querySelectorAll('.sticky-card-slot'));
+
+    function updateStacking3D() {
+      const stickyTopPx = 84; // matches top: 5.25rem
+
+      stickySlots.forEach((slot, index) => {
+        const surface = slot.querySelector('.sticky-card-surface');
+        if (!surface) return;
+
+        const nextSlot = stickySlots[index + 1];
+        if (!nextSlot) {
+          surface.style.transform = 'scale(1) rotateX(0deg)';
+          surface.style.filter = 'brightness(1)';
+          return;
+        }
+
+        const nextRect = nextSlot.getBoundingClientRect();
+        const cardHeight = slot.offsetHeight || 500;
+        // Distance between next card's top and the sticky threshold
+        const distanceToOverlap = nextRect.top - stickyTopPx;
+
+        if (distanceToOverlap < cardHeight && distanceToOverlap > -cardHeight) {
+          // Progress from 0 (next card just entering below) to 1 (next card fully stacked on top)
+          const rawProgress = 1 - Math.max(0, Math.min(1, distanceToOverlap / cardHeight));
+          const scale = 1 - rawProgress * 0.065;       // Subtle shrink into depth (1 -> 0.935)
+          const rotateX = rawProgress * -4.5;          // Subtle 3D backward tilt
+          const brightness = 1 - rawProgress * 0.35;   // Subtle shadow dimming as covered
+
+          surface.style.transform = `scale(${scale.toFixed(4)}) rotateX(${rotateX.toFixed(2)}deg)`;
+          surface.style.filter = `brightness(${brightness.toFixed(3)})`;
+        } else if (distanceToOverlap >= cardHeight) {
+          surface.style.transform = 'scale(1) rotateX(0deg)';
+          surface.style.filter = 'brightness(1)';
+        }
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      requestAnimationFrame(updateStacking3D);
+    }, { passive: true });
+    window.addEventListener('resize', updateStacking3D);
+    updateStacking3D();
+
+    // =========================================================================
+    // GUIDED AUTO-STACK DOCUMENTARY TOUR
+    // =========================================================================
+    const TOUR_SCENES = [
+      {
+        targetId: 'card-01',
+        caption: '“Named after the ancient Greek word Nóēsis—pure rational insight—NOESIS unites Philosophy as your compass and Psychology as your radar.”'
+      },
+      {
+        targetId: 'card-02',
+        caption: '“Schools teach us to pass exams, yet leave us defenseless against shallow quote culture, covert gaslighting, and algorithmic noise.”'
+      },
+      {
+        targetId: 'card-03',
+        caption: '“I don’t claim to know everything—I am still learning. That is why I built NOESIS: so anyone who knows philosophy or psychology can post what they think.”'
+      },
+      {
+        targetId: 'card-04',
+        caption: '“Four core engines work together: the public Mind Stream Agora, 6 Schools of Philosophy, The Deep Abyss debates, and interactive visual diagrams.”'
+      },
+      {
+        targetId: 'card-05',
+        caption: '“Across 7 structured days, decode manipulation tactics from the Halo Effect to Intermittent Reward—and master Stoic boundary defenses.”'
+      },
+      {
+        targetId: 'card-06',
+        caption: '“Built in India for global thinkers. Scroll freely through the deck or copy the official brief to share NOESIS.”'
+      }
+    ];
+
+    let tourActive = false;
+    let tourIndex = 0;
+    let tourTimer = null;
+
+    function toggleDocumentaryMode() {
+      if (tourActive) {
+        stopDocumentaryMode();
+      } else {
+        startDocumentaryMode();
+      }
+    }
+
+    function startDocumentaryMode() {
+      tourActive = true;
+      tourIndex = 0;
+      document.getElementById('documentary-hud').classList.remove('hidden');
+      document.getElementById('doc-tour-label').textContent = 'Playing Tour...';
+      playScene(0);
+
+      clearInterval(tourTimer);
+      tourTimer = setInterval(() => {
+        if (tourIndex < TOUR_SCENES.length - 1) {
+          playScene(tourIndex + 1);
+        } else {
+          stopDocumentaryMode();
+        }
+      }, 6500);
+    }
+
+    function playScene(idx) {
+      tourIndex = idx;
+      const scene = TOUR_SCENES[idx];
+      document.getElementById('doc-scene-counter').textContent = `CARD 0${idx + 1} / 0${TOUR_SCENES.length}`;
+      document.getElementById('doc-narration-caption').textContent = scene.caption;
+      const el = document.getElementById(scene.targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function nextDocumentaryScene() {
+      if (tourIndex < TOUR_SCENES.length - 1) {
+        playScene(tourIndex + 1);
+      } else {
+        stopDocumentaryMode();
+      }
+    }
+
+    function stopDocumentaryMode() {
+      tourActive = false;
+      clearInterval(tourTimer);
+      document.getElementById('documentary-hud').classList.add('hidden');
+      document.getElementById('doc-tour-label').textContent = '▶ Auto-Play Tour';
+    }
+
+    function copySummaryBrief() {
+      const text = 'NOESIS — India’s First Dedicated Platform for Philosophy, Behavioral Psychology, and Cognitive Self-Defense. Built by a curious learner so that anyone who truly knows philosophy or psychology can post what they think, share visual mental models, debate unsolved hard questions, and complete a 7-Day Dark Psychology Defense Field Guide.';
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+
+      const toast = document.getElementById('doc-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+  </script>
+</body>
