@@ -1,0 +1,17 @@
+{
+"cleanUrls": true,
+"rewrites": [
+{
+"source": "/docs",
+"destination": "/noesis_documentation.html"
+},
+{
+"source": "/whitepaper",
+"destination": "/noesis_documentation.html"
+},
+{
+"source": "/(.*)",
+"destination": "/index.html"
+}
+]
+}
